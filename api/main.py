@@ -61,12 +61,6 @@ class Entrada(BaseModel):
         None,
         description="Tipo de dor no peito ('TA', 'ATA', 'NAP', 'ASY').",
     )
-    MaxHR: Optional[int] = Field(
-        None,
-        ge=60,
-        le=220,
-        description="Frequência cardíaca máxima atingida em bpm (60 a 220).",
-    )
     ExerciseAngina: Optional[Literal["Y", "N"]] = Field(
         None,
         description="Angina induzida por exercício ('Y' ou 'N').",

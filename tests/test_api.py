@@ -18,7 +18,6 @@ def test_entrada_valida():
         "Age": 56,
         "Sex": "M",
         "ChestPainType": "ASY",
-        "MaxHR": 118,
         "ExerciseAngina": "Y",
     }
     resp = client.post("/predict", json=payload)
@@ -35,8 +34,7 @@ def test_campo_opcional_nulo():
         "Age": 45,
         "Sex": "F",
         "ChestPainType": "ATA",
-        "MaxHR": None,
-        "ExerciseAngina": "N",
+        "ExerciseAngina": None,
     }
     resp = client.post("/predict", json=payload)
     assert resp.status_code == 200
@@ -48,7 +46,6 @@ def test_fora_da_faixa_retorna_422():
         "Age": 230,
         "Sex": "M",
         "ChestPainType": "ASY",
-        "MaxHR": 120,
         "ExerciseAngina": "N",
     }
     resp = client.post("/predict", json=payload)
@@ -61,7 +58,6 @@ def test_categoria_desconhecida_retorna_422():
         "Age": 50,
         "Sex": "M",
         "ChestPainType": "OUTRA_CATEGORIA",
-        "MaxHR": 140,
         "ExerciseAngina": "N",
     }
     resp = client.post("/predict", json=payload)
@@ -74,7 +70,6 @@ def test_campo_extra_recusado_retorna_422():
         "Age": 50,
         "Sex": "M",
         "ChestPainType": "ASY",
-        "MaxHR": 140,
         "ExerciseAngina": "N",
         "Cholesterol": 220,
     }
@@ -95,7 +90,6 @@ def test_campo_faltando_retorna_422():
         "Age": 50,
         "Sex": "M",
         "ChestPainType": "ASY",
-        "MaxHR": 140,
         "ExerciseAngina": "N",
     }
     payload.pop(obrigatorios[0])

@@ -1,25 +1,24 @@
 {
-  "versao": "svc-v1",
-  "algoritmo": "SVC",
+  "versao": "logisticregression-v2",
+  "algoritmo": "LogisticRegression",
   "hiperparametros": {
-    "C": "1.0",
-    "class_weight": "None",
-    "gamma": "0.05"
+    "C": "0.1",
+    "class_weight": "None"
   },
   "metrica_principal": "recall",
   "restricao": "especificidade >= 0.70",
   "cv_treino": {
-    "recall": 0.8646,
-    "especificidade": 0.7042,
-    "f1": 0.8225,
-    "roc_auc": 0.8643
+    "recall": 0.8448,
+    "especificidade": 0.7164,
+    "f1": 0.8151,
+    "roc_auc": 0.8653
   },
   "teste": {
     "recall": 0.8235,
-    "especificidade": 0.7683,
-    "precisao": 0.8155,
-    "f1": 0.8195,
-    "roc_auc": 0.8754
+    "especificidade": 0.8049,
+    "precisao": 0.84,
+    "f1": 0.8317,
+    "roc_auc": 0.8931
   },
   "classes": [
     0,
@@ -50,11 +49,6 @@
         "NAP",
         "ASY"
       ]
-    },
-    "MaxHR": {
-      "tipo": "int",
-      "min": 60,
-      "max": 220
     },
     "ExerciseAngina": {
       "tipo": "str",

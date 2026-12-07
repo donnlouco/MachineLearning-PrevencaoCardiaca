@@ -10,10 +10,10 @@ ROTULOS_SEXO = {
 }
 
 ROTULOS_DOR_PEITO = {
-    "ASY": "Sem dor no peito (assintomático)",
-    "ATA": "Dor no peito atípica",
-    "NAP": "Dor não anginosa (outro tipo de desconforto)",
-    "TA": "Angina típica (dor clássica no peito)",
+    "ATA": "Dor no peito atípica (desconforto leve ou fora do padrão clássico)",
+    "NAP": "Dor não anginosa (pontada ou dor muscular/não cardíaca)",
+    "TA": "Angina típica (aperto/queimação no peito ligado a esforço ou estresse)",
+    "ASY": "Sem dor no peito relatada (assintomático em avaliação clínica)",
 }
 
 ROTULOS_ANGINA = {
@@ -24,12 +24,12 @@ ROTULOS_ANGINA = {
 MENSAGENS = {
     "1": (
         "Sinal de alerta: padrão compatível com maior risco de doença cardíaca",
-        "As informações inseridas se aproximam de registros associados a doença cardíaca na base avaliada. "
+        "As informações inseridas se aproximam de registros associados a doença cardíaca na base clínica avaliada. "
         "Recomenda-se procurar avaliação médica para exames adequados.",
     ),
     "0": (
         "Sem sinal de alerta elevado no padrão avaliado",
-        "As informações inseridas se aproximam de registros sem doença cardíaca na base avaliada. "
+        "As informações inseridas se aproximam de registros sem doença cardíaca na base clínica avaliada. "
         "Isso não afasta riscos individuais nem substitui acompanhamento médico periódico.",
     ),
 }
@@ -40,8 +40,8 @@ st.set_page_config(
     layout="centered",
 )
 
-st.title("Triagem Preventiva de Risco Cardíaco")
-st.caption("Preencha os campos abaixo com informações básicas e de frequência cardíaca.")
+st.markdown("## Triagem Preventiva de Risco Cardíaco")
+st.caption("Preencha os 4 campos abaixo com informações básicas e sintomas percebidos.")
 
 st.warning(
     "**Aviso importante:** Esta ferramenta é apenas de apoio educacional/preventivo e **não** faz "
@@ -53,7 +53,7 @@ with st.form("formulario_triagem"):
         "Idade (anos)",
         min_value=18,
         max_value=100,
-        value=52,
+        value=45,
         step=1,
     )
 
@@ -64,17 +64,16 @@ with st.form("formulario_triagem"):
     )
 
     dor_label = st.selectbox(
-        "Tipo de dor no peito",
+        "Tipo de dor ou desconforto no peito",
         options=list(ROTULOS_DOR_PEITO.values()),
         index=0,
     )
 
-    fc_max = st.number_input(
-        "Frequência cardíaca máxima atingida (bpm)",
-        min_value=60,
-        max_value=220,
-        value=145,
-        step=1,
+    st.caption(
+        "ℹ️ **Como interpretar as opções acima:** Este modelo foi treinado com dados de pacientes "
+        "que passaram por investigação cardiológica. Na base hospitalar, registros marcados como "
+        "*'Sem dor no peito relatada (assintomático)'* incluem casos de alteração cardíaca silenciosa "
+        "(sem dor), por isso essa opção pode elevar o sinal de alerta mesmo sem dor aparente."
     )
 
     angina_label = st.selectbox(
@@ -94,7 +93,6 @@ if enviar:
         "Age": int(idade),
         "Sex": sexo_cod,
         "ChestPainType": dor_cod,
-        "MaxHR": int(fc_max),
         "ExerciseAngina": angina_cod,
     }
 
@@ -109,8 +107,7 @@ if enviar:
 
     if resp.status_code == 422:
         st.error("Alguns campos precisam de ajuste antes do cálculo:")
-        detalhes = resp.json().get("detail", [])
-        for erro in detalhes:
+        for erro in resp.json().get("detail", []):
             campo = erro.get("loc", ["campo"])[-1]
             msg = erro.get("msg", "Valor inválido.")
             st.warning(f"Campo **{campo}**: {msg}")
@@ -123,7 +120,7 @@ if enviar:
     resultado = resp.json()
     classe = str(resultado["previsao"])
     confianca_pct = float(resultado["confianca"]) * 100
-    versao_modelo = resultado.get("modelo", "svc-v1")
+    versao_modelo = resultado.get("modelo", "v2")
     aviso_api = resultado.get("aviso", "")
 
     titulo, descricao = MENSAGENS.get(

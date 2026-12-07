@@ -1,0 +1,68 @@
+{
+  "versao": "svc-v1",
+  "algoritmo": "SVC",
+  "hiperparametros": {
+    "C": "1.0",
+    "class_weight": "None",
+    "gamma": "0.05"
+  },
+  "metrica_principal": "recall",
+  "restricao": "especificidade >= 0.70",
+  "cv_treino": {
+    "recall": 0.8646,
+    "especificidade": 0.7042,
+    "f1": 0.8225,
+    "roc_auc": 0.8643
+  },
+  "teste": {
+    "recall": 0.8235,
+    "especificidade": 0.7683,
+    "precisao": 0.8155,
+    "f1": 0.8195,
+    "roc_auc": 0.8754
+  },
+  "classes": [
+    0,
+    1
+  ],
+  "rotulos": {
+    "0": "sem doença cardíaca",
+    "1": "com doença cardíaca"
+  },
+  "entradas": {
+    "Age": {
+      "tipo": "int",
+      "min": 18,
+      "max": 100
+    },
+    "Sex": {
+      "tipo": "str",
+      "valores": [
+        "M",
+        "F"
+      ]
+    },
+    "ChestPainType": {
+      "tipo": "str",
+      "valores": [
+        "TA",
+        "ATA",
+        "NAP",
+        "ASY"
+      ]
+    },
+    "MaxHR": {
+      "tipo": "int",
+      "min": 60,
+      "max": 220
+    },
+    "ExerciseAngina": {
+      "tipo": "str",
+      "valores": [
+        "Y",
+        "N"
+      ]
+    }
+  },
+  "sklearn": "1.6.1"
+}
